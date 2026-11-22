@@ -36,7 +36,7 @@
 &nbsp; \
 **Contributors**: Adobe, Google, Twitch, Jean-Baptiste Kempf (FFmpeg, VideoLAN), pkv (OBS), Dennis Sädtler (OBS), Xavier Hallade (Intel Corporation), Luxoft, SplitmediaLabs Limited (XSplit), Meta, Michael Thornburgh, Veovera Software Organization \
 &nbsp; \
-**Document Version:** **v2-2026-01-31-r2** \
+**Document Version:** **v2-2026-11-22-r2** \
 &nbsp; \
 **General Disclaimer:** The features, enhancements, and specifications described in this document are intended for informational purposes only and may not reflect the final implementation. Veovera Software Organization (VSO) does not guarantee the accuracy, completeness, or suitability of this information for any specific purpose. Users are solely responsible for any decisions or implementations based on this document. \
 &nbsp; \
@@ -72,7 +72,7 @@ This version string reflects the major version milestone, publication date, non-
 
 The format for versioning documents is structured as follows: \
 &nbsp; \
-v<**major**>-<**yyyy-mm-dd**>-<**phase**><**revision**> \
+**`v<major>-<yyyy-mm-dd>[.<n>]-<phase><revision>`** \
 &nbsp; \
 **Table**: Version format description
 
@@ -85,18 +85,23 @@ v<**major**>-<**yyyy-mm-dd**>-<**phase**><**revision**> \
 +--------------------------+-------------------------------------------------------------------+
 ¦yyyy-mm-dd                ¦The publication date of the document.                              ¦
 +--------------------------+-------------------------------------------------------------------+
+¦.<n>                      ¦Same-day publication counter. Omitted for the first publication on ¦
+¦(optional)                ¦a given date. Subsequent publications on the same date use .2, .3, ¦
+¦                          ¦…, whether the changes are editorial or non-editorial.             ¦
++--------------------------+-------------------------------------------------------------------+
 ¦<phase>                   ¦Document maturity level: a = Alpha, b = Beta, r = Release.         ¦
 +--------------------------+-------------------------------------------------------------------+
 ¦                          ¦Non-editorial revision number. Increments only when changes affect ¦
 ¦                          ¦behavior or implementation. Editorial changes (e.g., typo fixes,   ¦
 ¦<revision>                ¦rewording, format adjustment) do not increment this number. The    ¦
 ¦                          ¦<revision> counter resets to 1 at each phase transition (alpha →   ¦
-¦                          ¦beta → release).                                                   ¦
+¦                          ¦beta → release). Multiple publications on the same date are        ¦
+¦                          ¦distinguished by the .<n> counter, not by <revision>.              ¦
 +--------------------------+-------------------------------------------------------------------+
 ```
 
 &nbsp; \
-This format supports a clear, linear history. If you're comparing two versions and the revision number (r#) has increased, you can assume there are non-editorial changes that may affect implementation. Editorial-only changes retain the same **r#** but update the date.
+This format supports a clear, linear history. If you're comparing two versions and the revision number (r#) has increased, you can assume there are non-editorial changes that may affect implementation. Editorial-only changes retain the same **r#** but update the date, or add the `.<n>` counter if published on the same date.
 
 ### Commit History in GitHub
 
